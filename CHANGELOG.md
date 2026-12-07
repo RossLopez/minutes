@@ -8,6 +8,10 @@ All notable changes to Minutes are listed here. The format follows [Keep a Chang
 
 - An Appearance setting in Settings › General, to keep Minutes light or dark whatever your Mac is set to. It follows the Mac until you change it.
 
+### Changed
+
+- While recording, the toolbar's Stop button is filled red and shows how long you've been recording, so it's clear at a glance that you're recording. When you're not recording, the Record button is quieter.
+
 ## [0.3.0] - 2026-11-23
 
 ### Added

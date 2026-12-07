@@ -140,22 +140,44 @@ struct MainWindowView: View {
     }
 }
 
+/// Quiet while idle, with just a red record symbol, and a filled red Stop with the elapsed time
+/// while recording, so it's obvious at a glance that the Mac is being recorded.
 private struct RecordToolbarButton: View {
     let controller: RecordingController
 
+    private var elapsedText: String {
+        Duration.seconds(controller.elapsedSeconds).formatted(.time(pattern: .hourMinuteSecond))
+    }
+
     var body: some View {
         if controller.isRecording {
-            Button("Stop", systemImage: "stop.fill") {
+            Button {
                 controller.stopRecording()
-            }
-            .tint(.red)
-            .accessibilityIdentifier("toolbarStop")
-        } else {
-            Button("Record", systemImage: "record.circle") {
-                controller.startRecording()
+            } label: {
+                Label {
+                    Text(elapsedText)
+                        .monospacedDigit()
+                } icon: {
+                    Image(systemName: "stop.fill")
+                        .symbolEffect(.pulse, options: .repeating)
+                }
+                .labelStyle(.titleAndIcon)
             }
             .tint(.red)
             .buttonStyle(.borderedProminent)
+            .help("Stop recording")
+            .accessibilityLabel("Stop Recording")
+            .accessibilityValue(Duration.seconds(controller.elapsedSeconds)
+                .formatted(.units(allowed: [.hours, .minutes, .seconds], width: .wide)))
+            .accessibilityIdentifier("toolbarStop")
+        } else {
+            Button {
+                controller.startRecording()
+            } label: {
+                Label("Record", systemImage: "record.circle")
+                    .foregroundStyle(controller.canToggle ? AnyShapeStyle(.red) : AnyShapeStyle(.tertiary))
+            }
+            .help("Start recording")
             .disabled(!controller.canToggle)
             .accessibilityIdentifier("toolbarRecord")
         }
