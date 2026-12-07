@@ -63,7 +63,9 @@ final class TranscriptFlowUITests: MinutesUITestCase {
         let transcribe = app.buttons["transcriptTranscribe"]
         XCTAssertTrue(transcribe.waitForExistence(timeout: 10))
         transcribe.click()
-        wait(for: "two lines") { self.transcriptLines.count == 2 }
+        // Preparing two minutes of audio on each track took about 9 seconds on CI, and longer on a
+        // slow runner, so this waits longer than a UI step.
+        wait(for: "two lines", timeout: 30) { self.transcriptLines.count == 2 }
 
         // The second line starts a minute into a two-minute meeting.
         transcriptLines.element(boundBy: 1).click()
