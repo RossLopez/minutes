@@ -158,10 +158,12 @@ class MinutesUITestCase: XCTestCase {
         (try? FileManager.default.contentsOfDirectory(at: folder, includingPropertiesForKeys: nil)) ?? []
     }
 
+    /// The timeout suits a UI step. Work the app really does, like transcribing minutes of audio,
+    /// needs a longer one on a busy CI runner.
     @MainActor
-    func wait(for what: String, until condition: @escaping () -> Bool) {
+    func wait(for what: String, timeout: TimeInterval = 10, until condition: @escaping () -> Bool) {
         let finished = expectation(for: NSPredicate { _, _ in condition() }, evaluatedWith: nil)
         finished.expectationDescription = what
-        wait(for: [finished], timeout: 10)
+        wait(for: [finished], timeout: timeout)
     }
 }
