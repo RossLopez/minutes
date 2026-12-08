@@ -4,6 +4,8 @@ All notable changes to Minutes are listed here. The format follows [Keep a Chang
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-12-08
+
 ### Added
 
 - An Appearance setting in Settings › General, to keep Minutes light or dark whatever your Mac is set to. It follows the Mac until you change it.
@@ -59,7 +61,8 @@ The first release.
 - Export a meeting as Markdown or plain text.
 - A first-run guide, updates through Sparkle or Homebrew, and a signed, notarized DMG.
 
-[Unreleased]: https://github.com/RossLopez/minutes/compare/v0.3.0...HEAD
+[Unreleased]: https://github.com/RossLopez/minutes/compare/v0.4.0...HEAD
+[0.4.0]: https://github.com/RossLopez/minutes/compare/v0.3.0...v0.4.0
 [0.3.0]: https://github.com/RossLopez/minutes/compare/v0.2.1...v0.3.0
 [0.2.1]: https://github.com/RossLopez/minutes/compare/v0.2.0...v0.2.1
 [0.2.0]: https://github.com/RossLopez/minutes/compare/v0.1.0...v0.2.0
